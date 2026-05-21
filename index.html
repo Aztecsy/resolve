@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolve — One resolution. Full focus. Real progress.</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding-top: 0; }
+    #navbar { background: transparent; border-bottom: none; position: absolute; }
+    #navbar.scrolled { background: var(--card); border-bottom: 1px solid var(--border); }
+    .landing-section { padding: 80px 0; }
+    .landing-section:nth-child(even) { background: var(--bg-mid); }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  </style>
+</head>
+<body class="no-navbar">
+<div id="toast-container"></div>
+<canvas id="confetti-canvas" style="display:none"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Resolve</a>
+    <div class="nav-actions">
+      <button class="nav-icon-btn theme-toggle" title="Toggle theme">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="auth.html?tab=login" class="btn btn-ghost btn-sm">Log In</a>
+      <a href="auth.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="landing-hero" style="padding-top:80px">
+  <div style="position:relative;z-index:1">
+    <p class="hero-eyebrow fade-in">Welcome to Resolve</p>
+    <h1 class="hero-title fade-in">One resolution.<br>Full focus.</h1>
+    <p class="hero-tagline fade-in">"One resolution. Full focus. Real progress."</p>
+    <div class="hero-btns fade-in">
+      <a href="auth.html" class="btn btn-primary btn-lg">Start your resolution →</a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works</a>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:var(--text-sec)" class="fade-in">Free forever · No fluff · Just focus</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="landing-section" id="how-it-works">
+  <div class="container">
+    <div class="text-center mb-32 fade-in">
+      <p class="section-label">Simple by design</p>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Everything you need,<br>nothing you don't</h2>
+      <div class="divider divider-center mt-16"></div>
+    </div>
+    <div class="features-row">
+      <div class="feature-item fade-in">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Set one resolution</div>
+        <div class="feature-desc">Choose the one thing that matters most right now. Give it your full attention. Focus is a superpower.</div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="feature-icon">📈</div>
+        <div class="feature-title">Track your progress</div>
+        <div class="feature-desc">Daily check-ins, a progress bar, streak counter, mood tracking, and a private journal keep you accountable.</div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-title">Share with the world</div>
+        <div class="feature-desc">Share your journey publicly or keep it private. Cheer on others. Find your accountability buddy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIC FEED PREVIEW -->
+<section class="landing-section">
+  <div class="container">
+    <div class="grid-2 gap-24" style="align-items:center">
+      <div class="fade-in">
+        <p class="section-label">Live community</p>
+        <h2 style="font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:12px">People like you,<br>doing the work</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-sec);font-size:15px;line-height:1.7;margin-bottom:24px">Join thousands of people who set meaningful resolutions and share the journey. Cheer each other on. Celebrate every milestone.</p>
+        <a href="auth.html" class="btn btn-primary">Join the community →</a>
+      </div>
+      <div id="public-preview" class="public-feed-preview fade-in"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES DEEP DIVE -->
+<section class="landing-section">
+  <div class="container">
+    <div class="text-center mb-32 fade-in">
+      <p class="section-label">Features</p>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Built for real progress</h2>
+      <div class="divider divider-center mt-16"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">🔥</div>
+        <h4 style="margin-bottom:6px">Streak System</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Daily check-ins build streaks. Miss a day? Use your one Streak Freeze to protect it.</p>
+      </div>
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">📝</div>
+        <h4 style="margin-bottom:6px">Daily Journal</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Write short daily notes on your progress. Track your mood with emojis. Build a personal diary of your journey.</p>
+      </div>
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">🎯</div>
+        <h4 style="margin-bottom:6px">Milestone Celebrations</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Hit 25%, 50%, 75%, or 100% and get a confetti celebration. Small wins deserve big cheers.</p>
+      </div>
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">🤝</div>
+        <h4 style="margin-bottom:6px">Accountability Buddy</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Invite a friend to be your buddy. They get notified of your check-ins and can cheer you on.</p>
+      </div>
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">📊</div>
+        <h4 style="margin-bottom:6px">Weekly Summary</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Every Sunday, generate a beautiful shareable summary card of your week's progress and mood.</p>
+      </div>
+      <div class="card fade-in">
+        <div style="font-size:28px;margin-bottom:12px">🪦</div>
+        <h4 style="margin-bottom:6px">Resolution Graveyard</h4>
+        <p style="font-size:14px;color:var(--text-sec)">Abandoned resolutions live here — with gentle reminders that every attempt is growth. No shame.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="landing-section" style="background:var(--bg-mid)">
+  <div class="container">
+    <div class="text-center mb-32 fade-in">
+      <p class="section-label">What people say</p>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Real stories from real people</h2>
+      <div class="divider divider-center mt-16"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-text">I've tried every habit tracker out there. Resolve is different because it forces you to focus on ONE thing. I finally finished writing my novel after years of trying.</div>
+        <div class="testimonial-author">
+          <div class="avatar avatar-sm" style="background:#7a9e7e">NP</div>
+          <div>
+            <div class="testimonial-name">Nina P.</div>
+            <div class="testimonial-handle">@nina_p · Creativity</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-text">The streak system is everything. Knowing my buddy is watching keeps me from skipping. Hit a 45-day streak and dropped 12kg. I never thought I'd say that.</div>
+        <div class="testimonial-author">
+          <div class="avatar avatar-sm" style="background:#c4714a">OH</div>
+          <div>
+            <div class="testimonial-name">Omar H.</div>
+            <div class="testimonial-handle">@omar_h · Health</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-text">The daily journal on Resolve is like a gentle diary. Looking back at my entries reminds me how far I've come. Launched my Etsy shop at 80% progress and it's thriving!</div>
+        <div class="testimonial-author">
+          <div class="avatar avatar-sm" style="background:#a85a38">PR</div>
+          <div>
+            <div class="testimonial-name">Priya R.</div>
+            <div class="testimonial-handle">@priya_r · Career</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="landing-section" style="text-align:center">
+  <div class="container-sm fade-in">
+    <h2 style="font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);margin-bottom:16px">What will you resolve to do?</h2>
+    <p style="font-size:16px;color:var(--text-sec);margin-bottom:32px;line-height:1.7">One resolution. Full focus. Real progress. Start your journey today — it's free, forever.</p>
+    <a href="auth.html" class="btn btn-primary btn-lg">Begin now — it's free →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Resolve</div>
+    <p style="font-size:14px;color:var(--text-sec);margin-bottom:12px;font-style:italic">"One resolution. Full focus. Real progress."</p>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact</a>
+      <a href="auth.html">Sign Up</a>
+    </div>
+    <div class="footer-copy">© 2025 Resolve. Made with intention.</div>
+  </div>
+</footer>
+
+<button id="back-to-top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="script.js"></script>
+</body>
+</html>

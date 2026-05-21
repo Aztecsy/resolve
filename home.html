@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resolution — Resolve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="has-mob-nav">
+<div id="toast-container"></div>
+<canvas id="confetti-canvas" style="display:none"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="home.html" class="nav-logo">Resolve</a>
+    <ul class="nav-links">
+      <li><a href="home.html" class="nav-link active">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a></li>
+      <li><a href="friends.html" class="nav-link">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Friends</a></li>
+      <li><a href="explore.html" class="nav-link">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Explore</a></li>
+      <li><a href="notifications.html" class="nav-link" style="position:relative">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg> Notifications
+        <span class="notif-badge"></span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn theme-toggle" title="Toggle theme">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="profile.html" class="nav-avatar">?</a>
+      <button class="nav-icon-btn" data-action="logout" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav id="mob-nav">
+  <div class="mob-nav-inner">
+    <a href="home.html" class="mob-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span>
+    </a>
+    <a href="friends.html" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Friends</span>
+    </a>
+    <a href="explore.html" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span>
+    </a>
+    <a href="notifications.html" class="mob-nav-item" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="mob-notif-dot"></span><span>Alerts</span>
+    </a>
+    <a href="profile.html" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span>
+    </a>
+  </div>
+</nav>
+
+<div class="container" style="padding-top:32px;padding-bottom:80px">
+
+  <!-- Quote of the day -->
+  <div id="quote-container"></div>
+
+  <!-- ========== EMPTY STATE ========== -->
+  <div id="empty-state" style="display:none">
+    <div class="empty-state">
+      <div class="empty-icon">🌱</div>
+      <div class="empty-title">What will you resolve to do?</div>
+      <div class="empty-sub">Set your one resolution. Give it everything. One thing at a time is how real change happens.</div>
+    </div>
+
+    <div class="card card-lg" style="max-width:600px;margin:0 auto">
+      <h3 style="font-family:var(--serif);font-size:1.3rem;margin-bottom:20px">Set your resolution</h3>
+      <form id="new-resolution-form">
+        <div class="form-group">
+          <label class="form-label">Your resolution <span style="color:var(--accent)">*</span></label>
+          <input type="text" class="form-input" id="res-text" placeholder="e.g. Run a marathon by December" required maxlength="120">
+          <span class="form-hint">Keep it specific and meaningful. This is your one focus.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category <span style="color:var(--accent)">*</span></label>
+          <select class="form-input" id="res-category" required>
+            <option value="">Select a category…</option>
+            <option>Health</option><option>Career</option><option>Learning</option>
+            <option>Relationships</option><option>Creativity</option><option>Finance</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (optional)</label>
+          <textarea class="form-input" id="res-desc" placeholder="Why does this matter to you? What does success look like?"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Start date</label>
+            <input type="date" class="form-input" id="res-start">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target end date (optional)</label>
+            <input type="date" class="form-input" id="res-end">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Accountability buddy (optional)</label>
+          <input type="text" class="form-input" id="res-buddy" placeholder="@username — they'll be notified of your check-ins">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Begin my resolution →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== ACTIVE RESOLUTION VIEW ========== -->
+  <div id="resolution-view" style="display:none">
+
+    <!-- Milestone banner (shown when milestone hit) -->
+    <div id="milestone-banner" class="milestone-banner mb-24 fade-in" style="display:none">
+      <div class="milestone-emoji">⭐</div>
+      <div class="milestone-text">Milestone reached!</div>
+    </div>
+
+    <!-- Buddy display -->
+    <div id="buddy-display" style="display:none;font-size:13px;color:var(--text-sec);margin-bottom:16px;padding:10px 16px;background:var(--bg-mid);border-radius:var(--radius-sm);border:1px solid var(--border)"></div>
+
+    <!-- Resolution hero card -->
+    <div class="resolution-hero mb-24 fade-in">
+      <div class="resolution-category" id="res-category-display">Category</div>
+      <h1 class="resolution-title" id="res-title">Your resolution</h1>
+      <div class="resolution-meta-row">
+        <span class="days-badge" id="res-days">Day 1</span>
+        <div class="streak-display">
+          <span class="streak-fire">🔥</span>
+          <span class="streak-num" id="res-streak">0</span>
+          <span class="streak-label">day streak</span>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-wrap mb-24">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- Progress update -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:600">Update progress:</span>
+        <input type="range" id="progress-input" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--accent)">
+        <span id="progress-display" style="font-size:14px;font-weight:700;color:var(--accent);min-width:36px">0%</span>
+        <button class="btn btn-outline btn-sm" id="progress-save">Save</button>
+      </div>
+
+      <!-- Check-in -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="checkin-btn" id="checkin-btn">✓ I worked on this today</button>
+        <button class="btn btn-ghost btn-sm" id="freeze-btn">🧊 Use Streak Freeze</button>
+        <button class="btn btn-ghost btn-sm" id="weekly-summary-btn">📊 Weekly Summary</button>
+      </div>
+    </div>
+
+    <!-- Mood tracker -->
+    <div class="card mb-24 fade-in">
+      <h3 style="font-family:var(--serif);font-size:1.1rem;margin-bottom:14px">How do you feel about your progress today?</h3>
+      <div class="mood-picker">
+        <button class="mood-btn" data-mood="😔" title="Struggling">😔</button>
+        <button class="mood-btn" data-mood="😐" title="Okay">😐</button>
+        <button class="mood-btn" data-mood="🙂" title="Good">🙂</button>
+        <button class="mood-btn" data-mood="😊" title="Great">😊</button>
+        <button class="mood-btn" data-mood="🔥" title="On fire!">🔥</button>
+      </div>
+    </div>
+
+    <!-- Journal -->
+    <div class="card mb-24 fade-in">
+      <h3 style="font-family:var(--serif);font-size:1.1rem;margin-bottom:16px">📝 Daily Journal</h3>
+      <form id="journal-form">
+        <div class="form-group">
+          <textarea class="form-input" id="journal-text" placeholder="How did today go? What did you work on? Any obstacles or wins?" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline btn-sm">Save journal entry</button>
+      </form>
+      <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px">
+        <h4 style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-sec)">RECENT ENTRIES</h4>
+        <div id="journal-entries"></div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="card fade-in" style="border:1px solid var(--border)">
+      <h3 style="font-family:var(--serif);font-size:1rem;margin-bottom:16px;color:var(--text-sec)">Resolution actions</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-success btn-sm" id="complete-btn">🏆 Mark as Complete</button>
+        <button class="btn btn-danger btn-sm" id="abandon-btn">Archive resolution</button>
+        <a href="graveyard.html" class="btn btn-ghost btn-sm">🪦 View Graveyard</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Weekly Summary Modal -->
+<div class="modal-overlay" id="summary-modal">
+  <div class="modal-box">
+    <div class="summary-card">
+      <h3>Resolve</h3>
+      <div class="week-label">Weekly Summary · This Week</div>
+      <div class="summary-stats">
+        <div>
+          <div class="summary-stat-val" id="summary-checkins">0</div>
+          <div class="summary-stat-lbl">Check-ins</div>
+        </div>
+        <div>
+          <div class="summary-stat-val" id="summary-streak">0</div>
+          <div class="summary-stat-lbl">Streak days</div>
+        </div>
+        <div>
+          <div class="summary-stat-val" id="summary-progress">0%</div>
+          <div class="summary-stat-lbl">Total progress</div>
+        </div>
+      </div>
+      <div style="font-size:22px;margin-bottom:4px" id="summary-moods">🙂</div>
+      <div style="font-size:12px;color:var(--text-sec)">Your moods this week</div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('summary-modal').classList.remove('open')">Close</button>
+      <button class="btn btn-primary btn-sm" onclick="showToast('Download feature coming soon! 📥','default','📥')">Download Card</button>
+    </div>
+  </div>
+</div>
+
+<button id="back-to-top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="script.js"></script>
+</body>
+</html>
